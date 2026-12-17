@@ -133,6 +133,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 DJANGO_VITE = {
   "default": {
-    "dev_mode": True
+    "dev_mode": True,
+    # Read the manifest where `npm run build` writes it. The default,
+    # STATIC_ROOT/manifest.json, only exists after `collectstatic`.
+    "manifest_path": BASE_DIR / "static" / "manifest.json",
   }
 }

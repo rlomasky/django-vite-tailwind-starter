@@ -109,9 +109,23 @@ This will:
 - Bundle and minify your JavaScript
 - Process and optimize your CSS with Tailwind
 - Output production-ready files to `./static/js/` and `./static/css/`
+- Write the Vite manifest to `./static/manifest.json`
 
-For production deployment, set `DJANGO_VITE["default"]["dev_mode"] = False` in your Django settings or environment
-to use the built static files instead of the Vite dev server.
+To use the built files instead of the Vite dev server, set `DJANGO_VITE["default"]["dev_mode"] = False`
+in `project/settings.py`. django-vite reads the manifest from `./static/manifest.json` (set by `manifest_path`
+in the same settings block), so no `collectstatic` step is needed to try this locally with `runserver`.
+
+This works as long as `DEBUG = True`, because Django's development server serves `./static/` directly.
+A real deployment with `DEBUG = False` also needs `python manage.py collectstatic` and something to serve
+`STATIC_ROOT`, such as [WhiteNoise](https://whitenoise.readthedocs.io/) or your web server.
+
+## Tests
+
+```bash
+./scripts/test
+```
+
+Runs the Django test suite, building the front-end assets first if `./static/manifest.json` is missing.
 
 ## Project Structure
 
